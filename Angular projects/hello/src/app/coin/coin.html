@@ -1,0 +1,38 @@
+<div class="container">
+  <h1>🪙 {{ title }}</h1>
+
+  <div class="coin-container" [ngClass]="{'flipping': isFlipping}">
+    <div class="coin">
+      <div class="coin-side heads" [ngClass]="{'visible': result === 'HEADS' || !result}">
+        HEADS 👑
+      </div>
+      <div class="coin-side tails" [ngClass]="{'visible': result === 'TAILS'}">
+        TAILS 🏛️
+      </div>
+    </div>
+  </div>
+
+  <button (click)="flipCoin()" [disabled]="isFlipping">
+    Flip the Coin!
+    <span *ngIf="isFlipping">Flipping...</span>
+  </button>
+
+  <div class="stats">
+    <div>
+      <strong>Heads</strong>
+      <p>{{ headsCount }}</p>
+    </div>
+    <div>
+      <strong>Tails</strong>
+      <p>{{ tailsCount }}</p>
+    </div>
+    <div>
+      <strong>Total Flips</strong>
+      <p>{{ totalFlips }}</p>
+    </div>
+  </div>
+
+  <div class="result" *ngIf="result">
+    Result: {{ result }}
+  </div>
+</div>

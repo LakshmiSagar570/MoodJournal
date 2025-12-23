@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roll</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4c1d95, #1e1b4b);
+            font-family: 'Arial', sans-serif;
+            color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 10px;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #a78bfa;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        #dice {
+            font-size: 3em;
+            margin: 10px auto;
+            transition: transform 0.5s;
+        }
+        #dice.rolling {
+            transform: rotate(360deg);
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            background: #6b21a8;
+            color: #e5e7eb;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #7e22ce;
+        }
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 5px;
+            font-size: 1.5em;
+            opacity: 0;
+            transition: opacity 0.5s;
+            color: #d1d5db;
+        }
+        .result.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="dice-app">
+        <h1>Roll a Dice</h1>
+        <p>🎲</p>
+        <button (click)="rollDice()">Roll Dice</button>
+        <div class="dice-container">
+            <div class="dice" [ngClass]="'face-' + result">
+                <!-- Face 1: Center dot -->
+                <span class="dot" *ngIf="result === 1" [ngClass]="'dot-center'"></span>
+                <!-- Face 2: Top-left and Bottom-right -->
+                <span class="dot" *ngIf="result >= 2" [ngClass]="'dot-top-left'"></span>
+                <span class="dot" *ngIf="result >= 2" [ngClass]="'dot-bottom-right'"></span>
+                <!-- Face 3: Add center dot -->
+                <span class="dot" *ngIf="result === 3" [ngClass]="'dot-center'"></span>
+                <!-- Face 4: Add top-right and bottom-left -->
+                <span class="dot" *ngIf="result >= 4" [ngClass]="'dot-top-right'"></span>
+                <span class="dot" *ngIf="result >= 4" [ngClass]="'dot-bottom-left'"></span>
+                <!-- Face 5: Add center dot -->
+                <span class="dot" *ngIf="result === 5" [ngClass]="'dot-center'"></span>
+                <!-- Face 6: Add middle-left and middle-right -->
+                <span class="dot" *ngIf="result >= 6" [ngClass]="'dot-middle-left'"></span>
+                <span class="dot" *ngIf="result >= 6" [ngClass]="'dot-middle-right'"></span>
+            </div>
+            <p class="dice-result" *ngIf="result">Result: {{ result }}</p>
+        </div>
+    </div>
+    <script>
+        function _rollDice() {
+            const dice = document.getElementById('dice');
+            const result = document.getElementById('dice-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            dice.classList.add('rolling');
+            result.classList.remove('show');
+            const number = Math.floor(Math.random() * 6) + 1;
+            setTimeout(() => {
+                dice.textContent = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][number - 1];
+                dice.classList.remove('rolling');
+                result.textContent = `You rolled a ${number}!`;
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

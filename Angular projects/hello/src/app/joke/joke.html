@@ -1,0 +1,12 @@
+<body>
+<div class="team-container">
+  <h1>Joke Teller</h1>
+  <button (click)="generateJoke()">Tell Me a Joke</button> <!-- Always visible -->
+  <div class="teams-output" *ngIf="question">
+    <h2>Your Joke:</h2>
+    <p>{{ question }}</p>
+    <button (click)="revealAnswer()" *ngIf="!showAnswer">Reveal Answer</button>
+    <p *ngIf="showAnswer">{{ answer }}</p>
+  </div>
+</div>
+</body>

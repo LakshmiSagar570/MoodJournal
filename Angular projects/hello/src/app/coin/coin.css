@@ -1,0 +1,144 @@
+.container {
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1C2526, #0A0F0D); /* Dark oil-inspired gradient */
+  color: #E8C07D; /* Gold text for luxury */
+  font-family: 'Georgia', serif; /* Classier font */
+  width: 100vw;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.coin-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 50px auto;
+  perspective: 2000px; /* Enhanced depth */
+}
+
+.coin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.coin-container.flipping .coin {
+  transform: rotateY(2880deg) scale(0.85); /* More rotations, slight scale */
+  animation: oil-shine 1.4s ease-in-out;
+}
+
+@keyframes oil-shine {
+  0%, 100% { 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(232, 192, 125, 0.2); 
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(232, 192, 125, 0.9), 
+                0 0 80px rgba(255, 223, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.3); 
+  }
+}
+
+.coin-side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  font-size: 26px;
+  font-weight: bold;
+  transition: opacity 0.4s ease;
+  border: 4px solid #E8C07D; /* Thicker gold border */
+  background: radial-gradient(circle at 30%, #D4A017, #8B5A2B); /* Gold to bronze */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Richer text shadow */
+}
+
+.heads {
+  background: radial-gradient(circle at 20%, #FFD700, #B8860B); /* Luxurious gold */
+}
+
+.tails {
+  background: radial-gradient(circle at 80%, #FFD700, #8B5A2B); /* Bronze oil barrel vibe */
+  transform: rotateY(180deg);
+}
+
+.coin-side.visible {
+  opacity: 1;
+  z-index: 1;
+}
+
+.coin-side:not(.visible) {
+  opacity: 0;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 20px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #1C2526, #2F3A3B); /* Oil-like button */
+  border: 2px solid #E8C07D;
+  border-radius: 30px;
+  color: #E8C07D;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(45deg, #E8C07D, #FFD700);
+  color: #1C2526;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(232, 192, 125, 0.5);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  max-width: 600px;
+  margin: 30px auto;
+  background: linear-gradient(135deg, #2F3A3B, #1C2526); /* Dark oil theme */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 2px solid #E8C07D;
+}
+
+.stats div {
+  flex: 1;
+  padding: 10px;
+  font-size: 22px;
+  color: #E8C07D;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-family: 'Georgia', serif;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #E8C07D;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: result-pop 0.4s ease-out;
+}
+
+@keyframes result-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

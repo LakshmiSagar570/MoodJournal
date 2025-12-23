@@ -1,0 +1,99 @@
+.add-task-section {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.add-button {
+  background-color: #edf2f7;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  font-size: 1rem;
+  color: #6b46c1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-button .icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.add-button:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+}
+
+.add-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-input {
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  font-size: 1rem;
+  flex-grow: 1;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>') no-repeat right 10px center;
+  background-size: 1rem;
+}
+
+.save-button {
+  background-color: #6b46c1;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.save-button .icon {
+  margin-right: 0.3rem;
+  font-size: 1rem;
+}
+
+.save-button:hover {
+  background-color: #553c9a;
+}
+
+.task-list {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.task-option {
+  background-color: #f7f7f7;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.task-option .icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+  color: #6b46c1;
+}
+
+.task-option:hover {
+  transform: translateY(-3px);
+  border-color: #a78bfa;
+}
+
+.task-option.selected {
+  border-color: #a78bfa;
+  background-color: #edf2f7;
+}

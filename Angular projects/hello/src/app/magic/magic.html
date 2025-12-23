@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8-Ball</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Magic 8-Ball</h2>
+        <button (click)="shake()" [disabled]="isShaking">Shake</button>
+        <div class="result" [class.show]="showResult" *ngIf="showResult">{{ answer }}</div>
+    </div>
+    <script>
+        function shake() {
+            const button = document.querySelector('button');
+            const result = document.getElementById('result');
+            button.disabled = true;
+            result.classList.remove('show');
+            const answers = [
+                'It is certain', 'It is decidedly so', 'Without a doubt', 'Yes definitely', 'You may rely on it',
+                'As I see it, yes', 'Most likely', 'Outlook good', 'Yes', 'Signs point to yes',
+                'Reply hazy, try again', 'Ask again later', 'Better not tell you now', 'Cannot predict now', 'Concentrate and ask again',
+                'Don\'t count on it', 'My reply is no', 'My sources say no', 'Outlook not so good', 'Very doubtful'
+            ];
+            result.textContent = answers[Math.floor(Math.random() * answers.length)];
+            setTimeout(() => {
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+To connect your Angular frontend login page with the backend API, follow these steps:
+
+1. Ensure your backend API is running and accessible at the correct URL (e.g., https://localhost:5136).
+
+2. In your Angular login component (login.ts), make sure the login method calls the backend API with the correct endpoint and payload:
+
+Example login method in AuthService:
+
+login(credentials: { email: string; password: string }) {
+  return this.http.post<{ token: string }>('https://localhost:5136/api/auth/login', credentials);
+}
+
+3. In your login component (login.ts), call the AuthService login method with the form values:
+
+this.auth.login({ email: username, password }).subscribe({
+  next: (response) => {
+    const token = response.token;
+    if (token) {
+      this.auth.setToken(token);
+      this.router.navigate(['/main']);
+    } else {
+      this.errorMessage = 'No token received from server.';
+    }
+  },
+  error: (err) => {
+    this.errorMessage = err.error?.message || 'Login failed. Please check credentials.';
+  }
+});
+
+4. Make sure CORS is enabled on your backend to allow requests from your frontend origin (e.g., http://localhost:4200).
+
+5. Test the login flow by entering valid credentials on the frontend and verifying successful navigation and token storage.
+
+6. For further testing, use tools like Postman or the provided ApiLoginTest console app to verify backend API endpoints independently.
+
+If you want, I can help you with detailed code snippets or further testing instructions.

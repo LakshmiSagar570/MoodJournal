@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-Paper-Scissors</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Rock-Paper-Scissors</h2>
+        <div class="choices">
+            <button (click)="play('Rock')" [disabled]="isPlaying">Rock</button>
+            <button (click)="play('Paper')" [disabled]="isPlaying">Paper</button>
+            <button (click)="play('Scissors')" [disabled]="isPlaying">Scissors</button>
+        </div>
+        <div class="result" [class.show]="showResult" *ngIf="showResult">{{ resultMessage }}</div>
+        <div class="scores">User: {{ userScore }}, Computer: {{ computerScore }}</div>
+    </div>
+    <script>
+        let userScore = 0;
+        let computerScore = 0;
+
+        function play(userChoice) {
+            const buttons = document.querySelectorAll('button');
+            const result = document.getElementById('result');
+            const scores = document.getElementById('scores');
+            buttons.forEach(btn => btn.disabled = true);
+            result.classList.remove('show');
+            
+            const choices = ['Rock', 'Paper', 'Scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            let outcome;
+
+            if (userChoice === computerChoice) {
+                outcome = 'Tie!';
+            } else if (
+                (userChoice === 'Rock' && computerChoice === 'Scissors') ||
+                (userChoice === 'Paper' && computerChoice === 'Rock') ||
+                (userChoice === 'Scissors' && computerChoice === 'Paper')
+            ) {
+                outcome = 'You Win!';
+                userScore++;
+            } else {
+                outcome = 'Computer Wins!';
+                computerScore++;
+            }
+
+            result.textContent = `You: ${userChoice}, Computer: ${computerChoice}, ${outcome}`;
+            scores.textContent = `User: ${userScore}, Computer: ${computerScore}`;
+            
+            setTimeout(() => {
+                result.classList.add('show');
+                buttons.forEach(btn => btn.disabled = false);
+            }, 500);
+        }
+    </script>
+</body>
+</html>

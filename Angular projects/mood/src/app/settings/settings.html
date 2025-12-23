@@ -1,0 +1,69 @@
+<div class="settings-container" *ngIf="isModalOpen">
+  <div class="settings-modal">
+    <h2 class="settings-header">Settings</h2>
+    <form (ngSubmit)="updateProfile()" #settingsForm="ngForm" novalidate>
+      <div class="settings-section profile-section">
+        <h3>Profile</h3>
+        <label class="settings-label" for="username">Username:</label>
+        <input
+          id="username"
+          class="settings-input"
+          [(ngModel)]="username"
+          name="username"
+          required
+          #usernameInput="ngModel"
+        />
+        <div *ngIf="usernameInput.invalid && (usernameInput.dirty || usernameInput.touched)" class="error-message">
+          <div *ngIf="usernameInput.errors?.['required']">Username is required.</div>
+        </div>
+
+        <label class="settings-label" for="email">Email:</label>
+        <input
+          id="email"
+          class="settings-input"
+          [(ngModel)]="email"
+          name="email"
+          required
+          email
+          #emailInput="ngModel"
+        />
+        <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="error-message">
+          <div *ngIf="emailInput.errors?.['required']">Email is required.</div>
+          <div *ngIf="emailInput.errors?.['email']">Invalid email format.</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Preferences</h3>
+        <label class="settings-label" for="notifications">Notifications:</label>
+        <label class="toggle-switch">
+          <input
+            id="notifications"
+            type="checkbox"
+            [(ngModel)]="notificationsEnabled"
+            name="notifications"
+            (change)="toggleNotifications()"
+          />
+          <span class="slider"></span>
+        </label>
+
+        <label class="settings-label" for="theme">Theme:</label>
+        <select
+          id="theme"
+          class="settings-input"
+          [(ngModel)]="theme"
+          name="theme"
+          (change)="changeTheme()"
+        >
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <button class="settings-button" type="submit" [disabled]="loading || settingsForm.invalid">Update Profile</button>
+      <button class="logout-button" type="button" (click)="logout()">Logout</button>
+      <button class="settings-button" type="button" (click)="closeModal()">Close</button>
+    </form>
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+  </div>
+</div>

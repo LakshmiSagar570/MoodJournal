@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="main.css">
+</head>
+<div class="main-container">
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">😊</span>
+        <h1>Mood Journal</h1>
+      </div>
+      <nav>
+        <button [class.active]="true" (click)="navigateTo('main')" disabled>Today</button>
+        <a routerLink="/history"><button (click)="navigateTo('history')">History</button></a>
+        <a routerLink="/insights"><button (click)="navigateTo('insights')">Insights</button></a>
+      </nav>
+      <a routerLink="/settings"><button class="settings-btn">⚙️</button></a>
+    </div>
+  </header>
+
+  <main class="content">
+    <form [formGroup]="journalForm" (ngSubmit)="saveAll()">
+      <div class="date-section">
+      <h2>{{ currentDate | date:'EEEE, MMMM d, h:mm a' }}</h2>
+      <p>How are you feeling today?</p>
+      <p>🔥{{ streak }} day streak</p>
+      </div>
+
+      <div class="card mood-card">
+        <h3>Select your mood</h3>
+        <div class="mood-options">
+          <div class="mood-option" [class.selected]="journalForm.get('mood')?.value === 'Amazing'" (click)="setMood('Amazing')">
+            <span>😄</span>
+            <p>Amazing</p>
+          </div>
+          <div class="mood-option" [class.selected]="journalForm.get('mood')?.value === 'Good'" (click)="setMood('Good')">
+            <span>🙂</span>
+            <p>Good</p>
+          </div>
+          <div class="mood-option" [class.selected]="journalForm.get('mood')?.value === 'Okay'" (click)="setMood('Okay')">
+            <span>😐</span>
+            <p>Okay</p>
+          </div>
+          <div class="mood-option" [class.selected]="journalForm.get('mood')?.value === 'Down'" (click)="setMood('Down')">
+            <span>☹️</span>
+            <p>Down</p>
+          </div>
+          <div class="mood-option" [class.selected]="journalForm.get('mood')?.value === 'Awful'" (click)="setMood('Awful')">
+            <span>😢</span>
+            <p>Awful</p>
+          </div>
+        </div>
+        <input type="hidden" formControlName="mood">
+      </div>
+
+      <div class="card activity-card">
+        <h3>What did you do today?</h3>
+        <div class="activity-options">
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Exercise')" (click)="toggleActivity('Exercise')">
+            <span>🏃</span>
+            <p>Exercise</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Sleep')" (click)="toggleActivity('Sleep')">
+            <span>😴</span>
+            <p>Sleep</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Healthy Food')" (click)="toggleActivity('Healthy Food')">
+            <span>🍎</span>
+            <p>Healthy Food</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Family')" (click)="toggleActivity('Family')">
+            <span>👨‍👩‍👧</span>
+            <p>Family</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Social')" (click)="toggleActivity('Social')">
+            <span>👥</span>
+            <p>Social</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Work')" (click)="toggleActivity('Work')">
+            <span>💼</span>
+            <p>Work</p>
+          </div>
+          <div class="activity-option" [class.selected]="journalForm.get('activities')?.value.includes('Learning')" (click)="toggleActivity('Learning')">
+            <span>📚</span>
+            <p>Learning</p>
+          </div>
+        </div>
+        <input type="hidden" formControlName="activities">
+      </div>
+
+      <div class="card note-card">
+        <h3>Add a note</h3>
+        <textarea formControlName="note" placeholder="Write your note..."></textarea>
+        <button type="button" (click)="saveNote()" disabled>Save Note</button>
+      </div>
+
+      <div class="card save-section">
+        <button type="submit" class="save-all-btn">Save All</button>
+      </div>
+    </form>
+
+    <div class="popup" *ngIf="showPopup">
+      <div class="popup-content">
+        <p>Saved your selections!</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Mood Journal. All rights reserved.</p>
+  </footer>
+</div>
+</html>

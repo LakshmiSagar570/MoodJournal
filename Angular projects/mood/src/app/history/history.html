@@ -1,0 +1,74 @@
+<div class="history-container">
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">😊</span>
+        <h1>Mood Journal</h1>
+      </div>
+      <nav>
+        <button (click)="navigateTo('main')">Today</button>
+        <button [class.active]="true" disabled>History</button>
+        <button (click)="navigateTo('insights')">Insights</button>
+        <button (click)="navigateTo('settings')">⚙️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="calendar-controls">
+      <button (click)="prevMonth()">&lt;</button>
+      <h2>{{ currentMonth | date:'MMMM yyyy' }}</h2>
+      <button (click)="nextMonth()">&gt;</button>
+    </div>
+
+    <div *ngIf="loading" class="loading-message">
+      Loading mood entries...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="calendar-grid">
+      <div class="calendar-header">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div class="calendar-days">
+        <div *ngFor="let day of days" 
+             class="calendar-day" 
+             [class.has-entry]="day && hasEntryForDate(day)"
+             [class.selected]="day && selectedDate && day.toDateString() === selectedDate.toDateString()"
+             [class.today]="day && isToday(day)"
+             (click)="selectDate(day)">
+          {{ day?.getDate() }}
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="selectedDate && getEntryForDate(selectedDate)" class="entry-display card">
+      <h3>{{ selectedDate | date:'EEEE, MMMM d, yyyy' }}</h3>
+      <p><strong>Mood:</strong> {{ getEntryForDate(selectedDate)?.mood || 'No data' }}</p>
+      <p><strong>Activities:</strong> {{ getEntryForDate(selectedDate) ? (parseActivities(getEntryForDate(selectedDate)!.activities) || 'None') : 'No data' }}</p>
+      <p><strong>Note:</strong> {{ getEntryForDate(selectedDate)?.note || 'No note' }}</p>
+    </div>
+    
+    <div *ngIf="selectedDate && !getEntryForDate(selectedDate)" class="entry-display card">
+      <h3>{{ selectedDate | date:'EEEE, MMMM d, yyyy' }}</h3>
+      <p>No mood entry for this date.</p>
+    </div>
+    
+    <div *ngIf="!selectedDate" class="entry-display card">
+      <p>Select a date to view details.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Mood Journal. All rights reserved.</p>
+  </footer>
+</div>

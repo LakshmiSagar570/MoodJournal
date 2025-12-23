@@ -1,0 +1,34 @@
+<div class="year-container">
+  <h2>Mood Trends (2025)</h2>
+  <div class="chart-container">
+    <canvas #moodChart></canvas>
+  </div>
+  <div class="stats-container">
+    <div class="overall-mood">
+      <div class="mood-emoji">{{ moodMap[getAverageMood()].emoji || '😐' }}</div>
+      <strong>Average Mood: {{ getAverageMood() }} ({{ getAverageMoodPercentage() }}%)</strong>
+    </div>
+    <div class="mood-distribution">
+      <h4>Mood Distribution</h4>
+      <div class="bar-graph">
+        <div *ngFor="let mood of moodDistribution" class="bar-item">
+          <span class="mood-emoji">{{ mood.emoji }}</span>
+          <div class="bar" [style.width.%]="mood.percentage" [style.background-color]="mood.color"></div>
+          <span class="percentage">{{ mood.percentage | number:'1.0-0' }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mood-factors-container">
+    <h3>Mood Factors</h3>
+    <div class="mood-factors-grid">
+      <div *ngFor="let factor of moodFactors" class="factor-card">
+        <span class="factor-icon">{{ factor.icon }}</span>
+        <div>
+          <strong>{{ factor.factor }}</strong>
+          <p><span class="bullet" [style.background-color]="factor.bulletColor"></span>{{ factor.impact }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

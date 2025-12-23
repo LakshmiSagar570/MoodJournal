@@ -1,0 +1,21 @@
+<div class="team-container">
+  <h2>Spin the Wheel</h2>
+  <div class="input-group">
+    <label for="sectorCount">Number of Sectors:</label>
+    <input id="sectorCount" type="number" [(ngModel)]="sectorCount" min="1" (input)="updateSegments()" />
+  </div>
+  <div class="input-group">
+    <label for="activities">Activities (comma-separated):</label>
+    <input id="activities" [(ngModel)]="activitiesInput" placeholder="e.g., Run, Eat, Sleep" (input)="updateSegments()" />
+  </div>
+  <button (click)="spinWheel()" [disabled]="isSpinning || segments.length !== sectorCount || sectorCount < 1">Spin</button>
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    <div class="wheel" [style.transform]="'rotate(' + rotation + 'deg)'" [ngClass]="{ 'spinning': isSpinning }">
+      <div class="segment" *ngFor="let segment of segments; let i = index" [style.transform]="'rotate(' + (i * (360 / sectorCount)) + 'deg)'" [attr.data-index]="i">
+        <span>{{ segment }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="result" *ngIf="result">{{ result }}</div>
+</div>

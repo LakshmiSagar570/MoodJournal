@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Draw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4c1d95, #1e1b4b);
+            font-family: 'Arial', sans-serif;
+            color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 10px;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #a78bfa;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        #card {
+            width: 100px;
+            height: 150px;
+            background: #e5e7eb;
+            color: #1e1b4b;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            margin: 10px auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            background: #6b21a8;
+            color: #e5e7eb;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #7e22ce;
+        }
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 5px;
+            font-size: 1.5em;
+            opacity: 0;
+            transition: opacity 0.5s;
+            color: #d1d5db;
+        }
+        .result.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-app">
+        <h1>Draw a Card</h1>
+        <div class="card-container">
+            <div class="card" *ngIf="cardResult">
+            <p>{{ cardResult.rank }}<span class="suit">{{ cardResult.suit }}</span></p>
+            </div>
+            <p class="result" *ngIf="cardResult">You drew {{ cardResult.rank }} of {{ cardResult.suit.replace('♥', '♥').replace('♦', '♦') }}!</p>
+        </div>
+        <button (click)="drawCard()">Draw Card</button>
+    </div>
+    <script>
+        function _drawCard() {
+            const card = document.getElementById('card');
+            const result = document.getElementById('card-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            result.classList.remove('show');
+            const suits = ['♠', '♥', '♦', '♣'];
+            const values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            const suit = suits[Math.floor(Math.random() * suits.length)];
+            const value = values[Math.floor(Math.random() * values.length)];
+            card.textContent = `${value}${suit}`;
+            card.style.color = suit === '♥' || suit === '♦' ? '#f87171' : '#1e1b4b';
+            setTimeout(() => {
+                result.textContent = `You drew ${value} of ${suit}!`;
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

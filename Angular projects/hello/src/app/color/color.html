@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Random Color</h2>
+        <div id="color" [style.background]="selectedColor"></div>
+        <button (click)="pickColor()" [disabled]="isPicking">Pick Color</button>
+        <div class="result" [class.show]="showResult" *ngIf="showResult">{{ hexCode }}</div>
+    </div>
+    <script>
+        function _pickColor() {
+            const colorDiv = document.getElementById('color');
+            const result = document.getElementById('color-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            result.classList.remove('show');
+            const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+            colorDiv.style.background = randomColor;
+            colorDiv.style.color = '#e5e7eb';
+            colorDiv.textContent = randomColor.toUpperCase();
+            setTimeout(() => {
+                result.textContent = `Color: ${randomColor.toUpperCase()}`;
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

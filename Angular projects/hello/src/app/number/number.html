@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Doubling</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Number Limit</h2>
+        <input type="number" [(ngModel)]="startNumber" placeholder="Enter starting number" required />
+        <input type="number" [(ngModel)]="rangeLimit" placeholder="Enter range limit" required />
+        <button (click)="calculateDoubling()" [disabled]="isCalculating">Calculate</button>
+        <div class="result" [class.show]="showResult" *ngIf="showResult">{{ resultMessage }}</div>
+    </div>
+    <script>
+        function _calculateDoubling() {
+            const numberInput = document.getElementById('start-number');
+            const rangeInput = document.getElementById('range-limit');
+            const result = document.getElementById('doubling-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            result.classList.remove('show');
+            const number = parseFloat(numberInput.value);
+            const limit = parseFloat(rangeInput.value);
+            if (isNaN(number) || isNaN(limit) || number <= 0 || limit <= number) {
+                result.textContent = 'Please enter a valid positive number and a limit greater than the number.';
+                result.classList.add('show');
+                button.disabled = false;
+                return;
+            }
+            let current = number;
+            let count = 0;
+            while (current <= limit) {
+                current *= 2;
+                count++;
+            }
+            result.textContent = `Double ${number} for  ${count} times to get ${current} (exceeds ${limit}).`;
+            result.classList.add('show');
+            button.disabled = false;
+        }
+    </script>
+</body>
+</html>

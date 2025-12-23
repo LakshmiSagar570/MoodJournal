@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yes/No Decider</title>
+   
+</head>
+<body>
+    <div class="container">
+        <h2>Yes/No Decider</h2>
+        <button (click)="decide()" [disabled]="isDeciding">Decide</button>
+        <div class="result" [class.show]="showResult" *ngIf="showResult">{{ decision }}</div>
+    </div>
+    <script>
+        function _decideYesNo() {
+            const result = document.getElementById('yes-no-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            result.classList.remove('show');
+            const outcome = Math.random() < 0.5 ? 'Yes' : 'No';
+            setTimeout(() => {
+                result.textContent = outcome;
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

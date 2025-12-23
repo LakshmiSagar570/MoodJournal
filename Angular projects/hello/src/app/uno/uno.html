@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Card Prediction</title>
+</head>
+<body>
+    <div class="uno-container">
+  <h1>UNO Card Prediction</h1>
+  <button (click)="predictCard()" [disabled]="isPredicting">Predict Card</button>
+  <div id="uno-card" [style.background]="cardBackground" [style.color]="cardColor">{{ cardText }}</div>
+  <p class="result" [class.show]="showResult" *ngIf="predictedCard">Predicted: {{ predictedCard }}!</p>
+</div>
+    <script>
+        function predictUno() {
+            const card = document.getElementById('uno-card');
+            const result = document.getElementById('uno-result');
+            const button = document.querySelector('button');
+            button.disabled = true;
+            result.classList.remove('show');
+            const colors = ['Red', 'Blue', 'Green', 'Yellow'];
+            const types = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'Skip', 'Reverse', 'Draw Two', 'Wild', 'Draw Four'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const type = types[Math.floor(Math.random() * types.length)];
+            card.textContent = type === 'Wild' || type === 'Draw Four' ? type : `${color} ${type}`;
+            card.style.background = type === 'Wild' || type === 'Draw Four' ? '#1e1b4b' : 
+                color === 'Red' ? '#f87171' : color === 'Blue' ? '#60a5fa' : 
+                color === 'Green' ? '#34d399' : '#facc15';
+            card.style.color = type === 'Wild' || type === 'Draw Four' ? '#e5e7eb' : '#1e1b4b';
+            setTimeout(() => {
+                result.textContent = `Predicted: ${card.textContent}!`;
+                result.classList.add('show');
+                button.disabled = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

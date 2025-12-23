@@ -1,0 +1,69 @@
+.insights-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #333;
+  font-size: 25px;
+}
+
+.header {
+  background-color: #6b46c1;
+  color: white;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.tabs {
+  margin-top: 10px;
+}
+
+.tabs button {
+  background: none;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.tabs button.active {
+  background-color: #a78bfa;
+}
+
+.tabs button:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.content {
+  flex-grow: 1;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.ang{
+  margin-top:20px;
+  padding:8px 16px;
+  color:#a78bfa;
+  background-color:#6b46c1 ;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
