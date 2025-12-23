@@ -1,0 +1,150 @@
+body {
+  background-color: #36056e; /* Dark purple background */
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  color: white; /* Default text color */
+  display: flex;
+  width: 100%;
+  justify-content: center; /* Center the content */
+  align-items: center; /* Vertically center */
+}
+
+* {
+  color: white; /* Ensure all elements inherit white text */
+}
+
+.team-container {
+  background-color: #8127db; /* Purple box */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 20px auto;
+  text-align: center;
+  transition: all 0.5s ease;
+}
+
+.team-container h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: white; /* Changed from #333 to white for readability */
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-group input {
+  padding: 8px;
+  width: 80%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333; /* Input text color for contrast */
+  background-color: white; /* White background for input */
+}
+
+.wheel-container {
+  position: relative;
+  margin-top: 20px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 20px solid #fff;
+  z-index: 10;
+}
+
+.wheel {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 2s ease-out;
+  border: 2px solid white; /* Outline for clarity */
+}
+
+.wheel.spinning {
+  transform: rotate(0deg); /* Reset before animation */
+  animation: spinAnimation 2s ease-out forwards;
+}
+
+@keyframes spinAnimation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(1080deg); } /* 3 full spins */
+}
+
+.segment {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+  transform-origin: center;
+  transform: rotate(calc(var(--i) * (360 / var(--sector-count, 4))));
+}
+
+.segment span {
+  transform: rotate(calc((360 / var(--sector-count, 4)) * -1 * var(--i)));
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.segment[data-index="0"] { background: #007bff; } /* Blue */
+.segment[data-index="1"] { background: #28a745; } /* Green */
+.segment[data-index="2"] { background: #dc3545; } /* Red */
+.segment[data-index="3"] { background: #ffc107; } /* Yellow */
+.segment[data-index="4"] { background: #17a2b8; } /* Cyan */
+.segment[data-index="5"] { background: #6f42c1; } /* Purple */
+.segment[data-index="6"] { background: #fd7e14; } /* Orange */
+.segment[data-index="7"] { background: #343a40; } /* Gray */
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}

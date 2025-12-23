@@ -1,0 +1,107 @@
+body {
+  background-color: #36056e; /* Dark purple background */
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  color: white; /* Default text color */
+  display: flex;
+  width: 100%;
+  justify-content: center; /* Center the content */
+  align-items: center; /* Vertically center */
+}
+
+* {
+  color: white; /* Ensure all elements inherit white text */
+}
+
+.team-container {
+  background-color: #8127db; /* Purple box */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 20px auto;
+  text-align: center;
+  transition: all 0.5s ease;
+}
+
+.team-container h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: white; /* Changed from #333 to white for readability */
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-group input {
+  padding: 8px;
+  width: 80%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333; /* Input text color for contrast */
+  background-color: white; /* White background for input */
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.teams-output {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.teams-output h3 {
+  font-size: 20px;
+  color: white; /* Changed from #333 to white */
+}
+
+.teams-grid {
+  display: flex;
+  justify-content: space-between; /* Distribute teams evenly */
+  gap: 20px; /* Space between columns */
+}
+
+.team-column {
+  flex: 1; /* Allow columns to grow equally */
+  min-width: 0; /* Prevent overflow */
+}
+
+.team-column h4 {
+  font-size: 18px;
+  color: white; /* Changed from #555 to white */
+  margin-top: 10px;
+}
+
+.team-column ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.team-column li {
+  padding: 5px 0;
+  color: white; /* Changed from #666 to white */
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker Hub</title>
+  <style>
+    body {
+      background-color: #1a202c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+    }
+    .container {
+      text-align: center;
+      max-width: 800px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(145deg, #4a5568, #2d3748);
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    a:hover {
+      background: linear-gradient(145deg, #68d391, #48bb78);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Decision Maker Hub</h1>
+    <div class="grid">
+      <a href="/coin">Coin Flipper</a>
+      <a href="dice">Rolling a dice</a>
+      <a href="card">Random Card</a>
+      <a href="uno">UNO Card Prediction</a>
+      <a href="number">Number Limit</a>
+      <a href="yn">Yes or No</a>
+      <a href="color">Color Picker</a>
+      <a href="rock">Rock Paper Scissors</a>
+      <a href="random">Random Number Generator</a>
+      <a href="magic">Magic 8 Ball</a>
+      <a href="password">Password Generator</a>
+      <a href="emoji">Random Emoji</a>
+      <a href="team">Random Team</a>
+      <a href="joke">Joke Teller</a>
+    </div>
+  </div>
+</body>
+</html>

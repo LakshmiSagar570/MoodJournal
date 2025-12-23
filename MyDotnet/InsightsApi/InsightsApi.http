@@ -1,0 +1,6 @@
+@InsightsApi_HostAddress = http://localhost:5163
+
+GET {{InsightsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

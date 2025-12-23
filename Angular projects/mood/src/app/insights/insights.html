@@ -1,0 +1,25 @@
+<div class="insights-container">
+  <header class="header">
+    <div class="logo">
+        <span class="logo-icon">😊</span>
+        <h1>Mood Journal</h1>
+    </div>
+    <h2>Insights</h2>
+    <nav class="tabs">
+      <button (click)="navigateTo('main')" [class.active]="selectedView === 'main'">Today</button>
+      <button (click)="navigateTo('history')" [class.active]="selectedView === 'history'">History</button>
+      <button (click)="navigateTo('insights')" [class.active]="selectedView === 'insights'">Insights</button>
+      <div class="ang">
+        <button (click)="selectedView = 'week'" [class.active]="selectedView === 'week'">Week</button>
+        <button (click)="selectedView = 'month'" [class.active]="selectedView === 'month'">Month</button>
+        <button (click)="selectedView = 'year'" [class.active]="selectedView === 'year'">Year</button>
+      </div>
+    </nav>
+  </header>
+  
+  <main class="content">
+    <div *ngIf="selectedView === 'week'"><app-week></app-week></div> 
+    <div *ngIf="selectedView === 'month'"><app-month></app-month></div>
+    <div *ngIf="selectedView === 'year'"><app-year></app-year></div>
+  </main>
+</div>

@@ -1,0 +1,25 @@
+<div class="add-task-section">
+  <button class="activity-option add-button" (click)="toggleAdd()" *ngIf="!isAdding()">
+    <span>➕</span> Add
+  </button>
+  <div class="add-form" *ngIf="isAdding()">
+    <input
+      type="text"
+      [(ngModel)]="newTask"
+      placeholder="Enter new task..."
+      (keyup.enter)="addTask()"
+      class="task-input"
+    />
+    <button class="save-button" (click)="addTask()">Save</button>
+  </div>
+  <div class="task-list" *ngIf="tasks().length > 0">
+    <button
+      *ngFor="let task of tasks()"
+      class="activity-option"
+      (click)="selectTask(task)"
+      [class.selected]="selectedActivities.includes(task)"
+    >
+      <span>📝</span> {{ task }}
+    </button>
+  </div>
+</div>

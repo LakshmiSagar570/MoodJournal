@@ -1,0 +1,73 @@
+
+.card-app {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(90deg, #4B0082, #6A0DAD); /* Violet gradient */
+  min-height: 10vh;
+  color: #f9f6f6; /* Black text for title */
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+.card-container {
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(138, 43, 226, 0.3); /* Semi-transparent purple */
+  border-radius: 15px;
+  width: 250px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  width: 120px;
+  height: 160px;
+  background-color: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 5px;
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card p {
+  font-size: 24px;
+  margin: 0;
+  color:#000000;
+  text-align : center;
+}
+
+.suit {
+  color: #FF4040; /* Red for hearts and diamonds */
+  margin-left: 5px;
+}
+
+.result {
+  font-size: 20px;
+  margin-top: 20px;
+  color: #FFD700; /* Gold result text */
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #800080;
+  border: none;
+  border-radius: 20px;
+  color: #FFFFFF;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+}
+
+button:hover {
+  background-color: #9370DB; /* Lighter violet on hover */
+  transform: scale(1.05);
+}

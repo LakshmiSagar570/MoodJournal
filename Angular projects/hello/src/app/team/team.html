@@ -1,0 +1,25 @@
+<body>
+<div class="team-container">
+  <h2>Random Team Picker</h2>
+  <div class="input-group">
+    <label for="names">Enter names (comma-separated):</label>
+    <input id="names" [(ngModel)]="namesInput" placeholder="e.g., John, Jane, Bob" (input)="updateMaxTeams()" (keyup.enter)="generateTeams()" />
+  </div>
+  <div class="input-group">
+    <label for="teamCount">Number of Teams:</label>
+    <input id="teamCount" type="number" [(ngModel)]="teamCount" min="2" [max]="maxTeams" />
+  </div>
+  <button (click)="generateTeams()">Generate Teams</button>
+  <div class="teams-output" *ngIf="teams.length > 0">
+    <h3>Teams:</h3>
+    <div class="teams-grid">
+      <div *ngFor="let team of teams; let i = index" class="team-column">
+        <h4>Team {{ i + 1 }}</h4>
+        <ul>
+          <li *ngFor="let name of team">{{ name }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>

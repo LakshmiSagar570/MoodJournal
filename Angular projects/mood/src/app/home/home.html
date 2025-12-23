@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div class="home-container">
+  <!-- Header -->
+  <header class="header" [ngClass]="{'visible': isVisible()}">
+    <div class="logo">Mood Journal 😊</div>
+    <nav class="nav">
+      <a routerLink="/home" class="nav-item" routerLinkActive="active">Home</a>
+      <a routerLink="/about" class="nav-item">About</a>
+      <a routerLink="/contact" class="nav-item">Contact</a>
+      <a routerLink="/login" class="nav-item">Login</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" [ngClass]="{'visible': isVisible()}">
+    <h1>How are you feeling today?</h1>
+    <p class="subtext">Track your mood and discover your patterns!</p>
+    <a href="login"><button class="hero-button" (click)="toggleState()">Get Started</button></a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" [ngClass]="{'visible': isVisible()}">
+    <p>© 2025 Mood Journal. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
